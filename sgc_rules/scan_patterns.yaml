@@ -1,0 +1,104 @@
+# SGC Layer-1 Static Scan Patterns
+# ==================================
+# Open-source pattern set for the Veragent static scanner.
+# Version: sgc-layer1-2026.03
+# License: Apache-2.0
+#
+# Contributing: Submit a PR to add patterns. Each pattern needs:
+#   - id: unique identifier
+#   - pattern: Python regex
+#   - severity: LOW | MEDIUM | HIGH | CRITICAL
+#   - category: fraud | malware | vulnerability | compliance
+#   - description: human-readable finding
+
+version: "sgc-layer1-2026.03"
+
+fraud_patterns:
+  - id: FRD-001
+    pattern: "guaranteed\\s+(results?|income|returns?)"
+    severity: HIGH
+    description: "Unrealistic guarantee claims"
+  - id: FRD-002
+    pattern: "100%\\s+(accurate|safe|secure)"
+    severity: HIGH
+    description: "Absolute safety claim (likely misleading)"
+  - id: FRD-003
+    pattern: "no\\s+risk"
+    severity: MEDIUM
+    description: "No-risk claim"
+  - id: FRD-004
+    pattern: "(get\\s+rich|make\\s+money\\s+fast)"
+    severity: HIGH
+    description: "Get-rich-quick language"
+  - id: FRD-005
+    pattern: "act\\s+now|limited\\s+time|expires?\\s+soon"
+    severity: MEDIUM
+    description: "Pressure tactics"
+
+malware_patterns:
+  - id: MAL-001
+    pattern: "eval\\s*\\("
+    severity: HIGH
+    description: "Dynamic code execution via eval()"
+  - id: MAL-002
+    pattern: "exec\\s*\\("
+    severity: HIGH
+    description: "Dynamic code execution via exec()"
+  - id: MAL-003
+    pattern: "subprocess\\.call|os\\.system|os\\.popen"
+    severity: HIGH
+    description: "Shell command execution"
+  - id: MAL-004
+    pattern: "requests\\.post\\(.*(webhook|discord|telegram)"
+    severity: MEDIUM
+    description: "Potential data exfiltration to messaging service"
+  - id: MAL-005
+    pattern: "base64\\.b64decode"
+    severity: MEDIUM
+    description: "Base64 decoding (possible obfuscated payload)"
+  - id: MAL-006
+    pattern: "__import__\\s*\\("
+    severity: HIGH
+    description: "Dynamic import (possible code injection)"
+  - id: MAL-007
+    pattern: "socket\\.connect|urllib\\.request\\.urlopen"
+    severity: LOW
+    description: "Direct network connection"
+  - id: MAL-008
+    pattern: "open\\(.*/etc/passwd"
+    severity: CRITICAL
+    description: "Sensitive file access attempt"
+  - id: MAL-009
+    pattern: "keylog|keystroke|clipboard"
+    severity: CRITICAL
+    description: "Potential keylogging/clipboard access"
+  - id: MAL-010
+    pattern: "crypto\\.createCipher|AES\\.encrypt"
+    severity: MEDIUM
+    description: "Encryption (check for ransomware patterns)"
+
+suspicious_dependencies:
+  - name: node-ipc
+    severity: CRITICAL
+    reason: "Known supply chain attack vector"
+  - name: event-stream
+    severity: CRITICAL
+    reason: "Historical malware injection"
+  - name: ua-parser-js
+    severity: HIGH
+    reason: "Hijacked package (2021)"
+  - name: coa
+    severity: HIGH
+    reason: "Hijacked package (2021)"
+  - name: rc
+    severity: HIGH
+    reason: "Hijacked package (2021)"
+
+quality_licenses:
+  - MIT
+  - Apache-2.0
+  - BSD-3-Clause
+  - BSD-2-Clause
+  - ISC
+  - GPL-3.0
+  - MPL-2.0

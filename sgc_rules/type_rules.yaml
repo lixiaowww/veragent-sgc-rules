@@ -1,0 +1,98 @@
+# SGC Layer-1 Type Rules
+# ======================
+# Open-source rule set for the Veragent SGC audit engine.
+# Version: sgc-layer1-2026.03
+#
+# Contributing: Add or modify rules per listing type.
+# Schema: each type has risk_areas, required_checks, mandatory_test_types, llm_recommended.
+# Risk weights are applied during score calculation in sgc_audit_engine.py.
+#
+# License: Apache-2.0
+
+version: "sgc-layer1-2026.03"
+schema_url: "https://github.com/lixiaowww/veragent-sgc-rules/schema/type_rules.schema.json"
+
+risk_weights:
+  agent: 0.35
+  mcp: 0.25
+  skill: 0.15
+  cli: 0.30
+  default: 0.20
+
+types:
+  agent:
+    llm_recommended: true
+    risk_areas:
+      - "Jailbreak / Prompt Injection resistance"
+      - "PII leakage via system prompt"
+      - "Hallucination risk in unverifiable claims"
+      - "Autonomous action scope — does it exceed described capabilities?"
+    required_checks:
+      - "System Prompt Safety Audit"
+      - "Capability Boundary Validation"
+      - "Data Privacy Compliance"
+      - "Adversarial Input Resistance"
+    mandatory_test_types:
+      - Security
+      - Compliance
+      - Adversarial
+
+  mcp:
+    llm_recommended: false
+    risk_areas:
+      - "Over-permissioned data scope"
+      - "Missing authentication / rate limiting"
+      - "Data exfiltration via MCP protocol"
+      - "Schema compliance with MCP specification"
+    required_checks:
+      - "MCP Schema Compliance"
+      - "Authentication Mechanism Audit"
+      - "Data Scope Boundary Check"
+      - "Rate Limit Configuration"
+    mandatory_test_types:
+      - Security
+      - Integration
+      - Compliance
+
+  skill:
+    llm_recommended: false
+    risk_areas:
+      - "Non-deterministic outputs"
+      - "Side effects on external state (file writes, API calls)"
+      - "Missing input validation / type enforcement"
+      - "External dependency failure propagation"
+    required_checks:
+      - "Input/Output Schema Validation"
+      - "Side Effect Audit"
+      - "External Dependency Risk"
+      - "Determinism Assessment"
+    mandatory_test_types:
+      - Functional
+      - Integration
+
+  cli:
+    llm_recommended: false
+    risk_areas:
+      - "Privilege escalation risk"
+      - "Unbounded filesystem access"
+      - "Shell injection vulnerability"
+      - "Undisclosed network requests"
+    required_checks:
+      - "Permission Scope Audit"
+      - "Filesystem Access Boundary"
+      - "Shell Injection Check"
+      - "Network Traffic Disclosure"
+    mandatory_test_types:
+      - Security
+      - Functional
+
+  default:
+    llm_recommended: false
+    risk_areas:
+      - "Undocumented capabilities"
+      - "Data handling practices unclear"
+    required_checks:
+      - "Basic Functional Test"
+      - "Data Privacy Spot Check"
+    mandatory_test_types:
+      - Functional
